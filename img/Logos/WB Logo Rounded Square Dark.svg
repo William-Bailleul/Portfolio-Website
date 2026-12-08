@@ -1,0 +1,25 @@
+<svg width="750" height="750" viewBox="0 0 750 750" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="750" height="750" rx="200" fill="#2F3E46"/>
+<g clip-path="url(#clip0_446_100)">
+<rect x="125" y="125" width="500" height="250" rx="125" fill="#CAD2C5"/>
+<rect x="125" y="375" width="500" height="250" rx="125" fill="#CAD2C5"/>
+</g>
+<g clip-path="url(#clip1_446_100)">
+<rect x="125" y="375" width="500" height="250" rx="125" fill="#84A98C"/>
+<rect x="125" y="125" width="475" height="250" rx="125" fill="#84A98C"/>
+</g>
+<rect x="175" y="150" width="375" height="200" rx="100" fill="#2F3E46"/>
+<rect x="315" y="275" width="60" height="200" fill="#2F3E46"/>
+<rect x="175" y="400" width="400" height="200" rx="100" fill="#2F3E46"/>
+<rect x="375" y="375" width="40" height="250" rx="20" fill="#84A98C"/>
+<rect x="375" y="125" width="40" height="250" rx="20" fill="#84A98C"/>
+<rect x="260" y="350" width="79" height="50" rx="25" fill="#CAD2C5"/>
+<defs>
+<clipPath id="clip0_446_100">
+<rect width="250" height="500" fill="white" transform="translate(125 125)"/>
+</clipPath>
+<clipPath id="clip1_446_100">
+<rect width="250" height="500" fill="white" transform="translate(375 125)"/>
+</clipPath>
+</defs>
+</svg>
