@@ -8,8 +8,8 @@
 
   // Text of the toggles' accessible labels (screen readers)
   var STRINGS = {
-    en: { toLight: 'Switch to light theme', toDark: 'Switch to dark theme', lang: 'Switch language to French', nav: 'Main' },
-    fr: { toLight: 'Passer au thème clair', toDark: 'Passer au thème sombre', lang: 'Changer la langue en anglais', nav: 'Navigation principale' }
+    en: { toLight: 'Switch to light theme', toDark: 'Switch to dark theme', lang: 'Switch language to French', nav: 'Main', top: 'Back to top' },
+    fr: { toLight: 'Passer au thème clair', toDark: 'Passer au thème sombre', lang: 'Changer la langue en anglais', nav: 'Navigation principale', top: 'Retour en haut' }
   };
   var THEME_COLOR = { dark: '#1E2A2F', light: '#CAD2C5' };
 
@@ -63,6 +63,20 @@
     var descEl = document.querySelector('meta[name="description"]');
     var colorEl = document.querySelector('meta[name="theme-color"]');
 
+    // ---- Back-to-top button (created here, so it exists on all 3 pages) ----
+    var topBtn = document.createElement('button');
+    topBtn.className = 'to-top';
+    topBtn.type = 'button';
+    topBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg>';
+    document.body.appendChild(topBtn);
+
+    topBtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+    function toggleTop() { topBtn.classList.toggle('visible', window.scrollY > 400); }
+    window.addEventListener('scroll', toggleTop, { passive: true });
+    toggleTop();
+
     // ---- Nav indicator ----
     function place(key) {
       var link = nav.querySelector('[data-go="' + key + '"]');
@@ -82,6 +96,7 @@
       themeBtn.setAttribute('aria-label', theme === 'dark' ? s.toLight : s.toDark);
       langBtn.setAttribute('aria-label', s.lang);
       nav.setAttribute('aria-label', s.nav);
+      topBtn.setAttribute('aria-label', s.top);
       if (titleEl && titleEl.getAttribute('data-' + lang)) document.title = titleEl.getAttribute('data-' + lang);
       if (descEl && descEl.getAttribute('data-' + lang)) descEl.setAttribute('content', descEl.getAttribute('data-' + lang));
       if (colorEl) colorEl.setAttribute('content', THEME_COLOR[theme]);
@@ -114,6 +129,49 @@
     window.addEventListener('resize', function () { snap(current); });
     window.addEventListener('load', function () { snap(current); });
 
+    // ---- Videos: the picture is replaced by a YouTube player only on click ----
+    function stopVideos(scope) {
+      scope.querySelectorAll('.splash-media.is-playing').forEach(function (media) {
+        var frame = media.querySelector('iframe');
+        if (frame) frame.remove();
+        media.classList.remove('is-playing');
+      });
+    }
+
+    document.querySelectorAll('.splash-media[data-youtube]').forEach(function (media) {
+      media.querySelector('.play').addEventListener('click', function () {
+        var frame = document.createElement('iframe');
+var raw = media.getAttribute('data-youtube');
+        var match = raw.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+        var id = match ? match[1] : raw;   // accepts a full YouTube link or just the ID
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+        frame.title = 'YouTube video player';
+        frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        frame.allowFullscreen = true;
+        media.appendChild(frame);
+        media.classList.add('is-playing');
+      });
+    });
+
+    // ---- Project accordions ----
+    document.querySelectorAll('.project-title button').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var project = btn.closest('.project');
+        var open = project.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open) stopVideos(project);   // closing a project stops its video
+      });
+    });
+
+    // ---- Contribution drop-downs ----
+    document.querySelectorAll('.contrib-toggle').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var item = btn.closest('.contrib-item');
+        var open = item.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+    
     // ---- Step 4: on click, play the exit animation, remember where we are, navigate ----
     document.querySelectorAll('[data-go]').forEach(function (link) {
       link.addEventListener('click', function (e) {
